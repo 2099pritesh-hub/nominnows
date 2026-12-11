@@ -1,0 +1,1474 @@
+
+INSERT INTO roles (name) VALUES ('Company (Client)'), ('Agency (Service Provider)'), ('Platform Admin');
+
+# nominnows
+
+
+nominnows/
+│
+├── backend/                     # FastAPI backend
+│   ├── app/
+│   │   ├── api/                 # All API routes (split by domain)
+│   │   │   ├── agencies/
+│   │   │   ├── auth/
+│   │   │   ├── projects/
+│   │   │   ├── proposals/
+│   │   │   ├── payments/
+│   │   │   └── messaging/
+│   │   ├── core/                # App configuration (DB, CORS, middlewares)
+│   │   ├── models/              # SQLAlchemy models
+│   │   ├── schemas/             # Pydantic schemas (request/response)
+│   │   ├── services/            # Business logic, AI helpers
+│   │   ├── utils/               # Helpers: validators, match scoring, etc.
+│   │   ├── main.py              # FastAPI entry point
+│   │   └── dependencies.py      # Common dependency injections
+│   └── tests/                   # Backend unit/integration tests
+│
+├── frontend/                    # React or Next.js frontend
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   │   ├── common/
+│   │   │   ├── dashboard/
+│   │   │   └── proposals/
+│   │   ├── hooks/
+│   │   ├── pages/               # For Next.js or routing views
+│   │   │   ├── dashboard/
+│   │   │   ├── projects/
+│   │   │   ├── agencies/
+│   │   │   ├── login.jsx
+│   │   │   └── index.jsx
+│   │   ├── services/            # API calls
+│   │   ├── store/               # Global state (Redux, Zustand, etc.)
+│   │   ├── styles/
+│   │   └── utils/
+│   └── tests/                   # Frontend tests
+│
+├── ai-tools/                    # AI scripts and OpenAI integration
+│   ├── agency_profile_generator.py
+│   ├── project_description_assistant.py
+│   ├── proposal_writer.py
+│   └── match_engine.py
+│
+├── automation/                  # n8n or other automation workflows
+│   └── onboarding/
+│       └── agency_intake_workflow.json
+│
+├── infra/                       # Docker, CI/CD, deployment configs
+│   ├── docker/
+│   ├── nginx/
+│   ├── docker-compose.yml
+│   └── github/
+│       └── workflows/
+│           └── ci.yml
+│
+├── docs/                        # PRD, wireframes, specs
+│   ├── PRD.md
+│   ├── wireframes/
+│   └── README.md
+│
+├── .env                         # Global env file
+├── docker-compose.yml
+├── README.md
+└── LICENSE
+
+
+
+# FOR DROPING TABLES IN FASTAPI 
+# Base.metadata.drop_all(bind=engine) 
+
+for run the backend 
+uvicorn app.main:app --reload
+
+
+
+
+
+
+✅ Step-by-Step Plan to Build the Company Dashboard
+🔹 Step 1: Define the Dashboard Purpose
+The Company Dashboard allows clients to:
+
+View current projects (status, proposals)
+
+Post new projects
+
+Track proposal responses
+
+Hire agencies and track negotiations
+
+Manage ongoing projects (escrow, milestones)
+
+View messages from agencies
+
+🔹 Step 2: Define Key Components
+These components should appear in the UI:
+
+Overview Cards
+
+Active Projects
+
+Total Proposals Received
+
+Total Spend (Escrow Released)
+
+Agencies Hired
+
+Project List Table
+
+Project Title
+
+Posted Date
+
+Proposal Count
+
+Status (Open, In Negotiation, Hired, Completed)
+
+Action: View/Manage
+
+Proposals Inbox
+
+List of proposals for each project
+
+Filter by project/status
+
+Shortlist / Message / Hire
+
+Messages Section
+
+Conversations with agencies via Hiring Board
+
+Action Buttons
+
+"Post New Project"
+
+"Manage Billing/Escrow"
+
+"Download NDA/Contracts" (optional)
+
+🔹 Step 3: Design Database Tables (Dummy Data)
+Here's an idea of how your PostgreSQL schema might look (simplified):
+
+companies
+------------------------------------------------------------------------------------------------------------------
+id | name       | email             | created_at
+---|------------|-------------------|------------
+1  | Acme Corp  | ceo@acmecorp.com  | 2024-12-01
+projects
+------------------------------------------------------------------------------------------------------------------
+id | company_id | title                   | status     | budget | created_at
+---|------------|--------------------------|------------|--------|------------
+1  | 1          | Mobile App Dev           | Open       | 20000  | 2025-06-01
+2  | 1          | CRM Integration Project  | In Review  | 15000  | 2025-06-15
+proposals
+------------------------------------------------------------------------------------------------------------------
+id | project_id | agency_id | status     | submitted_at
+---|------------|-----------|------------|--------------
+1  | 1          | 101       | Shortlisted| 2025-06-20
+2  | 1          | 102       | New        | 2025-06-21
+agencies
+------------------------------------------------------------------------------------------------------------------
+id  | name               | legal_name             | verified | profile_url
+----|--------------------|------------------------|----------|-----------------
+101 | DevAgency.io       | DevAgency LLP          | true     | /agencies/101
+102 | CloudMasters Inc.  | CloudMasters Pvt Ltd   | true     | /agencies/102
+🔹 Step 4: API Design (FastAPI)
+Define endpoints like:
+
+python
+Copy
+Edit
+# GET company dashboard summary
+GET /api/company/dashboard/{company_id}
+
+# GET projects
+GET /api/company/{company_id}/projects
+
+# GET proposals for a project
+GET /api/projects/{project_id}/proposals
+
+# POST new project
+POST /api/company/{company_id}/projects
+
+# POST message
+POST /api/messages
+🔹 Step 5: Build Frontend Components (React)
+Pages/Views:
+Dashboard.js – main overview
+
+ProjectList.js – detailed table of projects
+
+ProposalInbox.js – all agency proposals
+
+MessagesBoard.js – hiring board communication
+
+Use libraries like:
+
+react-query or swr for API calls
+
+recharts for data visualization
+
+tailwindcss or chakra-ui for clean UI
+
+shadcn/ui for polished components
+
+Sample UI Layout:
+markdown
+Copy
+Edit
+------------------------------------------------
+| Header (Logo, Logout, Notifications)         |
+------------------------------------------------
+| Sidebar (Dashboard, Projects, Messages)      |
+------------------------------------------------
+| Overview Cards  | Post New Project Button    |
+| - Active Projects                            |
+| - Proposals Received                         |
+| - Spend Released                             |
+| - Agencies Hired                             |
+------------------------------------------------
+| My Projects Table (Title | Budget | Status)  |
+------------------------------------------------
+| Messages / Hiring Board                      |
+------------------------------------------------
+🔹 Step 6: Insert Dummy Data for Development
+Seed the database with test entries using fixtures or a script:
+
+bash
+Copy
+Edit
+python seed_db.py
+🔹 Step 7: Connect Frontend with Backend
+Use Axios or fetch in React.
+
+Connect components to the FastAPI endpoints.
+
+Use loading states and error handling.
+
+🔹 Step 8: Testing
+Test as a Company user logging in:
+
+Posting a project
+
+Viewing proposals
+
+Initiating negotiation
+
+Test proposal status updates live
+
+Test dashboard metrics
+
+🔹 Step 9: Iterate + Polish
+Add filters (project status, budget, etc.)
+
+Integrate escrow payment status
+
+Add "agency performance dashboard" (Phase 2)
+
+🔍 Sample Dummy Dashboard Data (JSON)
+json
+Copy
+Edit
+{
+  "summary": {
+    "active_projects": 2,
+    "proposals_received": 7,
+    "total_spend": 28000,
+    "agencies_hired": 3
+  },
+  "projects": [
+    {
+      "title": "Mobile App Dev",
+      "status": "Open",
+      "budget": 20000,
+      "proposals": 5
+    },
+    {
+      "title": "CRM Integration",
+      "status": "In Review",
+      "budget": 15000,
+      "proposals": 2
+    }
+  ],
+  "messages": [
+    {
+      "agency_name": "DevAgency.io",
+      "last_message": "We can deliver Phase 1 in 2 weeks.",
+      "timestamp": "2025-06-28T10:30:00Z"
+    }
+  ]
+}
+
+
+for Download ai models
+ollama pull gemma:2b
+
+
+
+checking the condition 
+curl http://localhost:11434/api/generate   -H "Content-Type: application/json"   -d '{ 
+    "model": "gemma:2b",
+    "prompt": "Generate detailed, professional software project requirements for a data science project."
+  }'
+
+
+
+
+
+ollama run llama3
+# or
+ollama run mistral
+# or
+ollama run gemma:2b
+
+CHECK RUNNNING OF AI TOOLS 
+curl http://localhost:11434
+
+On Linux:
+If installed as a systemd service (common method):
+
+sudo systemctl status ollama
+
+
+
+✅ How to check actual column name:
+You can check how the column is currently stored using:
+
+SELECT column_name FROM information_schema.columns 
+WHERE table_name = 'proposals';
+
+
+ollama pull phi3
+ollama run phi3
+
+
+
+
+
+4.5 Proposal Application & Negotiation Workflow
+🔹 Step 1: Proposal Submission by Agency
+Agencies can submit a basic proposal — includes general approach, budget expectations, and tech stack.
+
+Detailed milestone and payment breakdown is not required at this stage.
+
+🔹 Step 2: Company Review & Actions
+Once a proposal is submitted, the company can:
+
+Shortlist: Marks the proposal as shortlisted for further review.
+
+Initiate Communication:
+
+Via in-platform Hiring Board Chat.
+
+Optionally access email or phone if the agency allows direct contact.
+
+🔹 Step 3: Hire → Detailed Proposal Phase
+If the company clicks "Hire":
+
+The status moves to Hired.
+
+The agency is prompted to submit a detailed proposal including:
+
+Milestone breakdown.
+
+Timeline.
+
+Cost structure.
+
+🔹 Step 4: Negotiation Loop
+After receiving the detailed proposal:
+
+Company can:
+
+Accept it → status moves to Accepted.
+
+Propose changes → status moves to Negotiation.
+
+Agency can:
+
+Accept changes → status becomes Accepted.
+
+Propose modifications again → remains in Negotiation.
+
+➡️ This loop continues until an agreement is reached.
+
+🔹 Step 5: Resolution or Cancellation
+If both parties agree: ✅ Accepted
+
+If no agreement is reached:
+
+Either party can Cancel the negotiation.
+
+The project is reopened to other agencies.
+
+🔒 Rejection Policy
+Once a proposal is Rejected, the agency cannot reapply to the same project.
+
+This prevents spam and encourages quality submissions.
+
+
+
+
+
+##### HIRING MODEL #############################################################3
+The hiring models you've outlined facilitate different engagement structures between a company seeking services and an agency providing resources or project completion. Here's how each model would typically work:
+
+1. Fixed-Cost Projects
+This model is designed for projects with a clearly defined scope and predictable outcomes, offering cost certainty for the company.
+
+Company's Perspective:
+
+Defines Scope: The company outlines the complete deliverable they need, breaking it down into specific, measurable milestones.
+
+Budget Certainty: They agree on a total fixed price for the entire project, knowing exactly what they will pay upon successful completion of each stage.
+
+Milestone-Based Payments: Funds for each milestone are typically placed into an escrow account. The company releases these funds only after the agency completes the associated milestone and the company verifies its completion.
+
+Minimum Value: The company must ensure the project's total value meets the specified minimum of $5,000.
+
+Agency's Perspective:
+
+Deliverable-Focused: The agency commits to delivering the entire project according to the defined scope and milestones.
+
+Payment Security: Escrow payments provide security, ensuring funds are available upon milestone completion.
+
+Project Management: The agency is responsible for managing its resources and timeline to meet the agreed-upon milestones and deadlines within the fixed budget.
+
+Risk/Reward: The agency takes on the risk of potential scope creep or unforeseen challenges, but also benefits from efficient execution.
+
+Workflow Summary: The company and agency agree on project scope and milestones. For each milestone, the company funds an escrow. The agency completes the milestone, the company reviews and approves, and then releases the escrowed funds to the agency. This repeats until the project is fully delivered.
+
+2. Hourly Resource Contracts
+This model offers flexibility for companies needing dedicated talent for ongoing work, support, or projects with evolving requirements.
+
+Company's Perspective:
+
+Hiring Dedicated Resources: The company directly hires one or more specific individuals (resources) from the agency to work on their tasks.
+
+Flexibility: This model is suitable for tasks where the exact scope or duration might be uncertain, allowing the company to scale resources up or down as needed.
+
+Contract Value: The total estimated value of the contract (hourly rate multiplied by estimated hours) must exceed $5,000.
+
+Billing Frequency: The company chooses how often they want to be billed (weekly or monthly) based on the agency's provided hourly rate and estimated hours.
+
+Trust-Based Accountability: While there's no strict time tracking enforced by the platform, the company relies on the agency's and resource's professionalism for accurate reporting and delivery.
+
+Agency's Perspective:
+
+Resource Provision: The agency provides qualified individual resources (e.g., developers, designers, project managers) to the company.
+
+Transparency: The agency provides a clear hourly rate for each resource, along with their profile and estimated hours for the engagement.
+
+Billing: The agency submits invoices or summaries based on the agreed-upon billing frequency and the hours worked by their resources.
+
+Accountability: The agency and its resources are responsible for delivering work based on trust and the agreed-upon engagement terms, even without direct time tracking on the platform.
+
+Workflow Summary: The company identifies a need for dedicated resources. The agency proposes resources with their rates and estimated hours. The company selects resources and defines a billing frequency. The agency's resources work on the company's tasks, and the agency bills the company periodically based on the agreed terms, ensuring the total contract value exceeds $5,000.
+
+
+
+
+
+
+
+
+------------------------------PROJECT FLOW AND DATABASE DESIGN ------------------------------------------------------------------------
+✅ Project Flow Structure (Full-Scale, Role-Based)
+👤 Roles:
+Company (Client)
+
+Agency (Service Provider)
+
+Admin (Platform Moderator)
+
+🚀 Step-by-Step Workflow Breakdown
+1. Agency Onboarding
+Role	Action
+Agency	Signs up with company email & provides LinkedIn or website
+Platform	Uses AI to scrape initial info: services, team, case studies
+Agency	Reviews/edits auto-generated profile
+Admin	Reviews and approves/rejects the agency profile
+Platform	Marks agency as verified if approved
+
+2. Project Creation (Company Side)
+Role	Action
+Company	Fills out structured project form: name, budget (min $5,000), tech stack, timeline, region
+Platform	Uses AI to help generate description if needed
+Project	Gets listed (active) and visible to approved agencies
+Filters	Available: tech stack, budget, region, duration, type (hourly/fixed)
+
+3. Proposal Submission
+Role	Action
+Agency	Views listing and submits a basic proposal (no milestones initially)
+Platform	Limits each project to 5 proposals only
+Company	Gets notified and can: Shortlist, Ignore, or Contact
+
+4. Communication
+Role	Action
+Company	May contact shortlisted agency via platform chat (Hiring Board) or contact info if agency opted in
+Platform	Secure messages + email notifications
+
+5. Hire & Milestone Submission
+Role	Action
+Company	Clicks “Hire” on a shortlisted agency
+Agency	Gets form to enter milestone structure with timelines, deliverables, and cost
+Company	Can accept, reject, or request changes
+Both	Repeat until agreement or project is reopened
+If Rejected	Agency cannot reapply again
+
+6. Contract Type Execution
+🔹 Fixed Cost:
+
+Funds go to escrow per milestone.
+
+Kanban board enabled.
+
+Company approves release → payout happens.
+
+🔹 Hourly Resource:
+
+Company selects dedicated resources.
+
+Negotiates rate, hours, frequency.
+
+No time tracker — trust-based.
+
+Paid monthly/weekly per agreement.
+
+7. Delivery & Rating
+Role	Action
+Agency	Submits work milestone
+Company	Accepts or requests changes
+Platform	Releases milestone payment via escrow (fixed-cost)
+Rating Engine	Updates score using internal logic (not public review)
+
+8. Admin Activities
+Admin Features
+Approve/reject agencies
+Moderate disputes
+Manage flagged projects
+Oversee escrow flow
+Update subscription plans
+View platform analytics (earnings, engagement)
+
+📊 Database Design (Normalized & Scalable)
+1. users
+------------------------------------------------------------------------------------------------------------------
+id (PK)
+email
+password_hash
+role (Enum: 'agency', 'company', 'admin')
+created_at
+last_login
+status (Enum: 'pending', 'approved', 'rejected')
+------------------------------------------------------------------------------------------------------------------
+2. agencies
+
+id (PK, FK to users.id)
+agency_name
+website
+linkedin_url
+location
+team_size
+profile_summary
+verified (boolean)
+subscription_plan (Enum: 'free', 'pro', 'elite')
+created_at
+------------------------------------------------------------------------------------------------------------------
+3. companies
+------------------------------------------------------------------------------------------------------------------
+id (PK, FK to users.id)
+company_name
+website
+contact_person
+phone_number
+location
+created_at
+------------------------------------------------------------------------------------------------------------------
+4. projects
+------------------------------------------------------------------------------------------------------------------
+id (PK)
+company_id (FK to companies.id)
+project_name
+description
+budget (FLOAT)
+timeline (TEXT)
+region (TEXT)
+tech_stack (ARRAY of TEXT)
+project_type (Enum: 'fixed', 'hourly')
+status (Enum: 'open', 'hired', 'closed', 'cancelled')
+created_at
+------------------------------------------------------------------------------------------------------------------
+5. proposals
+------------------------------------------------------------------------------------------------------------------
+id (PK)
+project_id (FK to projects.id)
+agency_id (FK to agencies.id)
+initial_message (TEXT)
+status (Enum: 'pending', 'shortlisted', 'hired', 'rejected')
+created_at
+------------------------------------------------------------------------------------------------------------------
+6. milestones
+------------------------------------------------------------------------------------------------------------------
+id (PK)
+proposal_id (FK to proposals.id)
+title
+description
+amount (FLOAT)
+due_date
+status (Enum: 'pending', 'approved', 'paid')
+------------------------------------------------------------------------------------------------------------------
+7. contracts
+------------------------------------------------------------------------------------------------------------------
+id (PK)
+proposal_id (FK to proposals.id)
+contract_type (Enum: 'fixed', 'hourly')
+total_value (FLOAT)
+start_date
+end_date
+billing_frequency (Enum: 'weekly', 'monthly')
+agreement_terms (TEXT)
+status (Enum: 'active', 'completed', 'cancelled')
+------------------------------------------------------------------------------------------------------------------
+8. resources (For hourly contracts)
+------------------------------------------------------------------------------------------------------------------
+id (PK)
+agency_id (FK to agencies.id)
+name
+role
+experience_years
+rate_per_hour (FLOAT)
+bio
+is_assigned (boolean)
+------------------------------------------------------------------------------------------------------------------
+9. escrow_payments
+------------------------------------------------------------------------------------------------------------------
+id (PK)
+milestone_id (FK to milestones.id)
+amount
+paid_at
+status (Enum: 'pending', 'released', 'disputed')
+------------------------------------------------------------------------------------------------------------------
+10. messages
+------------------------------------------------------------------------------------------------------------------
+id (PK)
+sender_id (FK to users.id)
+receiver_id (FK to users.id)
+project_id (FK to projects.id)
+message_text
+timestamp
+is_read (boolean)
+------------------------------------------------------------------------------------------------------------------
+11. notifications
+------------------------------------------------------------------------------------------------------------------
+id (PK)
+user_id (FK to users.id)
+type (Enum: 'proposal', 'message', 'status_change', 'payment')
+content (TEXT)
+link_to_resource (TEXT)
+is_read (boolean)
+created_at
+------------------------------------------------------------------------------------------------------------------
+12. ratings
+------------------------------------------------------------------------------------------------------------------
+id (PK)
+agency_id (FK to agencies.id)
+project_id (FK to projects.id)
+timeliness_score (INT)
+quality_score (INT)
+scope_adherence_score (INT)
+re_hire_score (INT)
+final_score (calculated, FLOAT)
+------------------------------------------------------------------------------------------------------------------
+13. subscriptions
+------------------------------------------------------------------------------------------------------------------
+id (PK)
+agency_id (FK to agencies.id)
+plan_type (Enum: 'free', 'pro', 'elite')
+start_date
+end_date
+is_active (boolean)
+------------------------------------------------------------------------------------------------------------------
+14. admin_logs
+------------------------------------------------------------------------------------------------------------------
+id (PK)
+admin_id (FK to users.id)
+action
+target_table
+target_id
+timestamp
+details
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+NoMinnows: Premium Freelance Project Marketplace for Agencies
+NoMinnows is a specialized B2B platform meticulously designed to connect serious companies with pre-vetted, legally established agencies for high-value software development projects. Unlike traditional freelance platforms, NoMinnows focuses on quality over quantity, eliminating noise and fostering genuine partnerships. It offers flexible engagement models, cutting-edge AI assistance, and robust project management tools to streamline the entire project lifecycle.
+
+Workflow for Each User Role
+Here's a step-by-step breakdown of how each user role interacts with the NoMinnows platform, ensuring a seamless and efficient experience from project initiation to completion:
+
+1. Company (Client) Workflow
+A. Onboarding & Profile Setup:
+
+Registration: Companies sign up, providing basic contact and company information.
+
+Profile Creation: They complete their company profile, including industry, size, and specific project needs.
+
+Verification: The platform may perform initial automated checks (e.g., domain verification) to ensure legitimacy.
+
+B. Project Creation & Listing:
+
+Initiate Project: Companies click "Post a Project" and are guided through a form.
+
+AI Assistance (Optional): They can use the AI-based project requirement generation tool by providing a brief description, which then expands into a comprehensive PRD draft.
+
+Define Requirements: Companies specify project type (Fixed-Cost or Hourly), budget (minimum $5,000), tech stack, timeline, and detailed scope.
+
+Review & Publish: Companies review the project listing and publish it to the marketplace.
+
+C. Proposal Management & Agency Selection:
+
+Browse Proposals: Companies view incoming proposals from agencies, limited to a maximum of 5 applications per project.
+
+Shortlist Agencies: They can shortlist promising agencies based on proposals and agency profiles.
+
+Initiate Communication: Companies can start conversations with shortlisted agencies via the secure Hiring Board or, if the agency has opted in, directly via provided contact information (email/phone).
+
+"Hire" Action: Once a company decides to proceed with an agency, they initiate the "Hire" action for a specific proposal.
+
+D. Negotiation & Contract Agreement:
+
+Detailed Proposal Review: The chosen agency submits a detailed cost and milestone breakdown (for Fixed-Cost) or resource profile and estimated hours/rates (for Hourly).
+
+Negotiation Loop: Companies can accept the detailed proposal or propose changes. This iterative process continues until an agreement is reached or either party cancels, reopening the project.
+
+Contract Finalization: Upon agreement, the terms are locked in on the platform.
+
+E. Project Execution & Management (Escrow Model Only):
+
+Project Kick-off: For escrow-based projects, the mandatory Kanban-based PM system is activated.
+
+Milestone Approval (Fixed-Cost): Companies approve milestones as they are completed, triggering the release of escrow funds.
+
+Billing Frequency (Hourly): Companies review and approve billing for hourly contracts based on the agreed-upon frequency (weekly/monthly).
+
+Communication: Companies use the Hiring Board for all project-related communication and file sharing.
+
+Dispute Resolution: In case of disagreements, companies can initiate a dispute resolution process provided by the platform.
+
+F. Project Completion & Rating:
+
+Final Approval: Upon project completion, companies provide final approval.
+
+Performance Rating: The platform's proprietary rating system automatically assesses the agency's performance based on metrics like timeliness, delivery quality, adherence to scope, and re-hire rate. Companies do not submit public reviews.
+
+2. Agency (Service Provider) Workflow
+A. Onboarding & Profile Setup:
+
+Registration: Agencies sign up, providing legal business information.
+
+AI-Generated Profile: They can input their LinkedIn profile or company website URL for AI to draft an initial agency profile.
+
+Manual Review & Admin Approval: Agencies manually edit the AI-generated draft, add team details, and submit for admin review. Crucially, only legally registered agencies with a team are approved; no freelancers or individuals are allowed.
+
+Subscription Selection (Optional): Agencies can choose a subscription plan (Free, Pro, Elite) or opt for paid add-ons.
+
+B. Project Discovery & Proposal Submission:
+
+Browse Projects: Agencies browse and search for projects using robust filters (tech stack, timeline, region, budget).
+
+Proposal Limit: Agencies can submit a maximum of 5 applications per project.
+
+Proposal Drafting: They submit an initial proposal with a basic idea, not a full milestone breakdown.
+
+AI Assistance (Optional): Agencies can use the AI-powered proposal drafting assistance.
+
+C. Communication & Negotiation:
+
+Receive Shortlist Notifications: Agencies receive notifications when shortlisted by a company.
+
+Communicate with Companies: They engage with interested companies via the Hiring Board or direct contact (if opted-in).
+
+Detailed Proposal Submission: Once a company initiates "Hire," agencies submit a detailed cost and milestone breakdown (for Fixed-Cost) or resource profiles and estimated hours/rates (for Hourly).
+
+Negotiation Loop: Agencies can accept or modify counter-proposals from companies until an agreement is reached. If no agreement, the project reopens, and the rejected agency cannot reapply to the same project.
+
+D. Project Execution & Management (Escrow Model Only):
+
+Utilize PM System: For escrow-based projects, agencies use the mandatory Kanban-based project management system to track milestones and tasks.
+
+Milestone Release Requests (Fixed-Cost): Agencies submit release requests upon milestone completion, which the company then approves to release funds from escrow.
+
+Time Tracking (Hourly - Self-managed): While the platform doesn't enforce time tracking, agencies are responsible for managing their resources' hours and billing frequency as agreed with the company.
+
+Communication: All project communication takes place on the Hiring Board.
+
+E. Payment & Performance Tracking:
+
+Receive Payments: Agencies receive payments from escrow upon milestone approval (Fixed-Cost) or according to agreed billing frequency (Hourly).
+
+Performance Monitoring: Agencies' performance is continuously tracked by the proprietary rating system, influencing their visibility and future opportunities.
+
+3. Platform Admin Workflow
+A. Agency Onboarding & Verification:
+
+Review Agency Profiles: Admins manually review all agency profiles submitted for approval, verifying legal registration and team structure.
+
+Approve/Reject Agencies: Admins approve or reject agency profiles based on defined criteria.
+
+B. Platform Monitoring & Moderation:
+
+Project Listing Review: Admins may review project listings for appropriateness and adherence to platform guidelines (e.g., minimum project value).
+
+Communication Monitoring (Optional/Limited): While communication is primarily between parties, admins may have access for dispute resolution or to address reported issues.
+
+Performance Rating Oversight: Admins monitor the integrity and accuracy of the proprietary performance-based rating system.
+
+C. Dispute Resolution:
+
+Mediation: In case of disputes between a company and an agency (for escrow-based projects), admins act as mediators to facilitate a resolution.
+
+D. Subscription & Add-on Management:
+
+Manage Plans: Admins oversee the subscription plans (Free, Pro, Elite) and optional paid add-ons, ensuring proper billing and feature access.
+
+E. AI System Management & Improvement:
+
+Monitor AI Performance: Admins monitor the performance of AI tools (profile auto-generation, project requirement generation, proposal assistance, matching system) and provide feedback for improvements.
+
+Data Management: Oversee the data used by AI models to ensure accuracy and relevance.
+
+Database Design
+Here's a conceptual database design for NoMinnows, focusing on key entities and their relationships. This design aims to be scalable and support all outlined features.
+
+
+erDiagram
+    COMPANIES {
+        UUID company_id PK
+        VARCHAR company_name
+        VARCHAR email UNIQUE
+        VARCHAR password_hash
+        VARCHAR contact_person
+        VARCHAR phone_number
+        VARCHAR industry
+        TEXT company_description
+        VARCHAR website_url
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    AGENCIES {
+        UUID agency_id PK
+        VARCHAR agency_name
+        VARCHAR email UNIQUE
+        VARCHAR password_hash
+        VARCHAR contact_person
+        VARCHAR phone_number
+        VARCHAR legal_registration_number UNIQUE
+        TEXT agency_description
+        VARCHAR website_url
+        VARCHAR linkedin_url
+        BOOLEAN is_verified
+        VARCHAR status ENUM("pending_review", "approved", "rejected")
+        UUID subscription_plan_id FK
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    AGENCY_SUBSCRIPTIONS {
+        UUID subscription_plan_id PK
+        VARCHAR plan_name UNIQUE
+        DECIMAL price
+        INT max_proposals_per_month
+        BOOLEAN visibility_boost
+        BOOLEAN featured_listing
+        BOOLEAN analytics_access
+        BOOLEAN priority_support
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    AGENCY_ADDONS {
+        UUID addon_id PK
+        VARCHAR addon_name UNIQUE
+        DECIMAL price_per_use
+        TEXT description
+    }
+
+    AGENCY_ADDON_PURCHASES {
+        UUID agency_id PK FK
+        UUID addon_id PK FK
+        TIMESTAMP purchase_date
+        INT uses_remaining
+    }
+
+    PROJECTS {
+        UUID project_id PK
+        UUID company_id FK
+        VARCHAR project_title
+        TEXT project_description
+        DECIMAL min_budget
+        DECIMAL max_budget
+        VARCHAR project_type ENUM("fixed_cost", "hourly_resource")
+        DATE desired_timeline_start
+        DATE desired_timeline_end
+        JSONB tech_stack_required
+        VARCHAR region_preference
+        VARCHAR project_status ENUM("open", "negotiating", "in_progress", "completed", "cancelled")
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    PROPOSALS {
+        UUID proposal_id PK
+        UUID project_id FK
+        UUID agency_id FK
+        TEXT proposal_summary
+        VARCHAR status ENUM("submitted", "shortlisted", "rejected", "hired")
+        TIMESTAMP submitted_at
+        TIMESTAMP updated_at
+    }
+
+    DETAILED_PROPOSALS {
+        UUID detailed_proposal_id PK
+        UUID proposal_id FK
+        JSONB cost_breakdown_fixed_cost
+        JSONB milestone_breakdown_fixed_cost
+        JSONB resource_profiles_hourly
+        JSONB hourly_rates_hourly
+        VARCHAR billing_frequency_hourly ENUM("weekly", "monthly")
+        TEXT additional_terms
+        VARCHAR negotiation_status ENUM("pending", "company_counter", "agency_counter", "accepted", "cancelled")
+        TIMESTAMP submitted_at
+        TIMESTAMP updated_at
+    }
+
+    HIRED_CONTRACTS {
+        UUID contract_id PK
+        UUID project_id FK
+        UUID company_id FK
+        UUID agency_id FK
+        DECIMAL agreed_total_value
+        VARCHAR contract_type ENUM("fixed_cost", "hourly_resource")
+        TIMESTAMP start_date
+        TIMESTAMP end_date
+        BOOLEAN uses_escrow
+        VARCHAR contract_status ENUM("active", "completed", "disputed", "cancelled")
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    MILESTONES (For Fixed-Cost Projects) {
+        UUID milestone_id PK
+        UUID contract_id FK
+        VARCHAR milestone_name
+        TEXT milestone_description
+        DECIMAL allocated_amount
+        DATE due_date
+        VARCHAR status ENUM("pending", "submitted_for_approval", "approved", "rejected")
+        TIMESTAMP approved_at
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    ESROW_TRANSACTIONS {
+        UUID transaction_id PK
+        UUID contract_id FK
+        UUID milestone_id FK (Nullable for hourly payments)
+        DECIMAL amount
+        VARCHAR transaction_type ENUM("deposit", "release", "refund")
+        VARCHAR status ENUM("pending", "completed", "failed")
+        TIMESTAMP transaction_date
+        VARCHAR payment_gateway_ref
+    }
+
+    PROJECT_MESSAGES (Hiring Board/PM System) {
+        UUID message_id PK
+        UUID project_id FK
+        UUID sender_id UUID -- Can be company_id or agency_id (polymorphic relation)
+        VARCHAR sender_type ENUM("company", "agency")
+        TEXT message_content
+        TIMESTAMP sent_at
+        UUID parent_message_id FK (for threads)
+    }
+
+    AGENCY_TEAM_MEMBERS {
+        UUID member_id PK
+        UUID agency_id FK
+        VARCHAR full_name
+        VARCHAR role
+        TEXT bio
+        JSONB skills
+        VARCHAR linkedin_profile_url
+    }
+
+    PERFORMANCE_RATINGS {
+        UUID rating_id PK
+        UUID agency_id FK
+        UUID project_id FK
+        DECIMAL timeliness_score
+        DECIMAL delivery_quality_score
+        DECIMAL adherence_to_scope_score
+        DECIMAL re_hire_rate_score
+        DECIMAL overall_score
+        TIMESTAMP calculated_at
+    }
+
+    PLATFORM_ADMINS {
+        UUID admin_id PK
+        VARCHAR username UNIQUE
+        VARCHAR password_hash
+        VARCHAR role ENUM("super_admin", "moderator", "support")
+    }
+
+    DISPUTES {
+        UUID dispute_id PK
+        UUID contract_id FK
+        UUID initiated_by_id UUID -- company_id or agency_id
+        VARCHAR initiated_by_type ENUM("company", "agency")
+        TEXT dispute_reason
+        TEXT resolution_notes
+        VARCHAR status ENUM("open", "in_review", "resolved", "closed")
+        TIMESTAMP created_at
+        TIMESTAMP resolved_at
+    }
+
+    NOTIFICATIONS {
+        UUID notification_id PK
+        UUID recipient_id UUID -- company_id or agency_id
+        VARCHAR recipient_type ENUM("company", "agency")
+        VARCHAR notification_type
+        TEXT message
+        BOOLEAN is_read
+        UUID related_entity_id UUID (e.g., project_id, proposal_id, message_id)
+        VARCHAR related_entity_type
+        TIMESTAMP created_at
+    }
+
+    COMPANIES ||--o{ PROJECTS : "posts"
+    PROJECTS ||--o{ PROPOSALS : "receives"
+    AGENCIES ||--o{ PROPOSALS : "submits"
+    PROPOSALS ||--o{ DETAILED_PROPOSALS : "refines_into"
+    PROPOSALS ||--|{ HIRED_CONTRACTS : "leads_to"
+    COMPANIES ||--o{ HIRED_CONTRACTS : "hires_through"
+    AGENCIES ||--o{ HIRED_CONTRACTS : "provides_services_for"
+    HIRED_CONTRACTS ||--o{ MILESTONES : "defines"
+    HIRED_CONTRACTS ||--o{ ESROW_TRANSACTIONS : "manages"
+    PROJECTS ||--o{ PROJECT_MESSAGES : "hosts"
+    COMPANIES ||--o{ PROJECT_MESSAGES : "sends"
+    AGENCIES ||--o{ PROJECT_MESSAGES : "sends"
+    AGENCIES ||--o{ AGENCY_TEAM_MEMBERS : "has"
+    AGENCIES ||--o{ PERFORMANCE_RATINGS : "receives"
+    HIRED_CONTRACTS ||--o{ DISPUTES : "can_have"
+    COMPANIES ||--o{ NOTIFICATIONS : "receives"
+    AGENCIES ||--o{ NOTIFICATIONS : "receives"
+    AGENCIES ||--o{ AGENCY_SUBSCRIPTIONS : "has"
+    AGENCIES ||--o{ AGENCY_ADDON_PURCHASES : "purchases"
+    AGENCY_ADDONS ||--o{ AGENCY_ADDON_PURCHASES : "is_purchased_as"
+
+
+
+
+-- ==== Role 1: Company ====
+INSERT INTO roles (id, name)
+VALUES 
+  (1, 'Company'),
+  (2, 'Agency'),
+  (3, 'Admin');
+
+
+-- ==== Role 1: Company ====
+INSERT INTO sidebar_items (name, path, icon, role_id, has_submenu, is_active) VALUES
+('Dashboard', '/dashboard/', 'LayoutDashboard', 1, FALSE, TRUE),
+('Projects', '/projects', 'Briefcase', 1, TRUE, TRUE),
+('Proposals', '/proposals', 'ClipboardList', 1, TRUE, TRUE),
+('Communication', '/communication', 'MessageSquare', 1, TRUE, TRUE),
+('Payments', '/payments', 'CreditCard', 1, TRUE, TRUE),
+('Settings', '/settings', 'Settings', 1, TRUE, TRUE),
+('Support', '/support', 'HelpCircle', 1, FALSE, TRUE);
+
+-- ==== Role 2: Agency ====
+INSERT INTO sidebar_items (name, path, icon, role_id, has_submenu, is_active) VALUES
+('Dashboard', '/dashboard/', 'LayoutDashboard', 2, FALSE, TRUE),
+('Projects', '/projects', 'Briefcase', 2, TRUE, TRUE),
+('Proposals', '/proposals', 'ClipboardList', 2, TRUE, TRUE),
+('Communication', '/communication', 'MessageSquare', 2, TRUE, TRUE),
+('Payments', '/payments', 'CreditCard', 2, TRUE, TRUE),
+('Settings', '/settings', 'Settings', 2, TRUE, TRUE),
+('Support', '/support', 'HelpCircle', 2, FALSE, TRUE);
+
+-- ==== Role 3: Admin ====
+INSERT INTO sidebar_items (name, path, icon, role_id, has_submenu, is_active) VALUES
+('Admin Dashboard', '/admin', 'ShieldCheck', 3, FALSE, TRUE),
+('Manage Users', '/admin/users', 'Users', 3, FALSE, TRUE),
+('Approve Agencies', '/admin/agency-approvals', 'ClipboardList', 3, FALSE, TRUE),
+('Monitor Projects', '/admin/projects', 'Briefcase', 3, FALSE, TRUE),
+('Site Analytics', '/admin/analytics', 'BarChart2', 3, FALSE, TRUE),
+('Settings', '/admin/settings', 'Settings', 3, FALSE, TRUE);
+
+
+drop table sidebar_items;
+
+-- ==== For Company: Submenus ====
+INSERT INTO submenu_items (sidebar_id, name, path, icon, badge, is_active) VALUES
+-- For 'Projects' (Assume ID = 2)
+(2, 'My Projects', '/projects/my', 'ListTodo', NULL, TRUE),
+(2, 'Post New', '/projects/new', 'PlusCircle', 'New', TRUE),
+
+-- For 'Proposals' (Assume ID = 3)
+(3, 'Received', '/proposals/received', 'Bell', NULL, TRUE),
+
+-- For 'Communication' (Assume ID = 4)
+(4, 'Hiring Board', '/communication/hiring-board', 'MessageSquare', NULL, TRUE),
+
+-- For 'Payments' (Assume ID = 5)
+(5, 'Escrow Status', '/payments/escrow', 'Wallet', NULL, TRUE),
+(5, 'Transaction History', '/payments/history', 'FileText', NULL, TRUE),
+
+-- For 'Settings' (Assume ID = 6)
+(6, 'Profile Settings', '/settings/profile', 'User', NULL, TRUE),
+(6, 'Account Settings', '/settings/account', 'LockIcon', NULL, TRUE);
+
+-- ==== For Agency: Submenus ====
+INSERT INTO submenu_items (sidebar_id, name, path, icon, badge, is_active) VALUES
+-- For 'Projects' (Assume ID = 9)
+(9, 'Browse Projects', '/projects/browse', 'Search', NULL, TRUE),
+
+-- For 'Proposals' (Assume ID = 10)
+(10, 'Submitted', '/proposals/submitted', 'Upload', NULL, TRUE),
+
+-- For 'Communication' (Assume ID = 11)
+(11, 'Hiring Board', '/communication/hiring-board', 'MessageSquare', NULL, TRUE),
+(11, 'Notifications', '/communication/notifications', 'Bell', NULL, TRUE),
+
+-- For 'Payments' (Assume ID = 12)
+(12, 'Escrow Status', '/payments/escrow', 'Wallet', NULL, TRUE),
+(12, 'Transaction History', '/payments/history', 'FileText', NULL, TRUE),
+
+-- For 'Settings' (Assume ID = 13)
+(13, 'Profile Settings', '/settings/profile', 'User', NULL, TRUE),
+(13, 'Account Settings', '/settings/account', 'LockIcon', NULL, TRUE);
+
+
+
+
+
+----------------------------------------------DOKER ---------------------------------------------
+docker-compose -p nominnows up -d
+
+✅ Just use Docker to run/manage your app
+docker logs nominnows_backend
+
+✅ After Fixing
+Save .env
+
+Rebuild and restart the backend:
+
+docker-compose -p nominnows down
+docker-compose -p nominnows up --build -d
+
+
+REMOVE ALLL 
+docker-compose -p nominnows down -v --remove-orphans
+
+✅ Double-check container health
+docker ps
+
+
+atlantick-solutions@atlantick-solutions-Vostro-3030S:~/Desktop/Ankit Mishra/nominnows$ docker ps
+CONTAINER ID   IMAGE                             COMMAND                  CREATED              STATUS              PORTS                                                             NAMES
+b3c6fbeb4bc1   provectuslabs/kafka-ui            "/bin/sh -c 'java --…"   About a minute ago   Up About a minute   0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp                       nominnows_kafka_ui
+767a1d79cb50   nominnows_backend                 "uvicorn app.main:ap…"   About a minute ago   Up About a minute   0.0.0.0:8000->8000/tcp, :::8000->8000/tcp                         nominnows_backend
+0e528608930b   confluentinc/cp-zookeeper:7.5.0   "/etc/confluent/dock…"   About a minute ago   Up About a minute   2888/tcp, 3888/tcp, 0.0.0.0:2182->2181/tcp, [::]:2182->2181/tcp   nominnows_zookeeper
+fce292418684   postgres:16                       "docker-entrypoint.s…"   About a minute ago   Up About a minute   0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp                       nominnows_postgres
+577e8e225fad   provectuslabs/kafka-ui:latest     "/bin/sh -c 'java --…"   2 hours ago          Up 2 hours          0.0.0.0:8080->8080/tcp, :::8080->8080/tcp                         kafka-ui
+c59ac92b2f8f   confluentinc/cp-kafka:7.6.1       "/etc/confluent/dock…"   2 hours ago          Up 2 hours          0.0.0.0:9092->9092/tcp, :::9092->9092/tcp                         kafka
+53aaf78a1d29   confluentinc/cp-zookeeper:7.6.1   "/etc/confluent/dock…"   2 hours ago          Up 2 hours          2888/tcp, 0.0.0.0:2181->2181/tcp, :::2181->2181/tcp, 3888/tcp     zookeeper
+6f270f8263cc   postgres:16                       "docker-entrypoint.s…"   2 hours ago          Up 2 hours          0.0.0.0:5432->5432/tcp, :::5432->5432/tcp                         postgres
+atlantick-solutions@atlantick-solutions-Vostro-3030S:~/Desktop/Ankit Mishra/nominnows$ 
+
+
+
+
+🔍 Step 1: Check Kafka container status
+Run:
+
+
+docker ps -a | grep nominnows_kafka
+
+
+✅ Solution Options
+🧹 Option 1: Stop & Remove the conflicting container
+Run:
+
+docker ps -a | grep 9092
+
+
+1. Check Zookeeper container status:
+Run:
+
+
+docker ps -a | grep nominnows_zookeeper
+
+
+✅ Next Steps:
+1. Restart Kafka container
+Since Zookeeper is now up, restart Kafka:
+
+docker restart nominnows_kafka
+
+docker logs -f nominnows_kafka
+
+
+
+--------------------------------------------------------
+
+
+RUN THE BACKEND 
+docker logs -f nominnows_backend
+
+for database 
+docker-compose up -d nominnows_postgres
+
+
+
+
+
+
+
+
+
+
+Your pairing code is: pardon-outdo-loyal-adroit
+
+This is a unique code used to link your terminal to your Stripe account via the browser.
+
+You already completed this step by confirming it in the browser.
+
+Done! The Stripe CLI is configured for your account with account id acct_1NQ22CSAzXiMzNo7
+
+✅ Stripe CLI is now connected to your Stripe account.
+
+acct_1NQ22CSAzXiMzNo7 is your Stripe account ID.
+
+Please note: this key will expire after 90 days...
+
+Your CLI login is valid for 90 days.
+
+After that, you’ll need to run stripe login again to re-authenticate.
+
+✅ You’re now ready to:
+You can now run any Stripe CLI commands, such as:
+
+bash
+Copy
+Edit
+stripe listen --forward-to localhost:8000/api/webhook/stripe
+This listens for Stripe events and forwards them to your local backend route.
+
+Let me know if you want help with:
+
+Testing webhook events (stripe trigger)
+
+Listening to Stripe events
+
+Setting up production webhook URLs
+
+You're almost done with the Stripe webhook setup!
+
+
+
+
+ChatGPT can make mistakes. Check important info. See Cookie Preferences.
+
+
+
+
+✅ 3. Rebuild Docker to Load .env
+Now reload the backend to include the updated STRIPE_WEBHOOK_SECRET:
+
+docker-compose down
+docker-compose -p nominnows build
+
+docker-compose up --build
+✅ 4. Trigger a Test Event
+From a separate terminal:
+
+
+stripe trigger payment_intent.succeeded
+You should now see:
+
+In Stripe CLI: ✔️ Event successfully delivered
+
+In your Docker logs: ✅ Stripe event verified: payment_intent.succeeded
+
+To see the logs:
+docker-compose down
+docker-compose -p nominnows build
+docker-compose -p nominnows up -d
+docker logs -f nominnows_backend
+
+
+
+✅ Use this Stripe test card:
+Card Type	Card Number	Expiry	CVC	Zip
+Visa (Test)	4242 4242 4242 4242	12/34	123	12345
+
+
+
+
+
+
+
+
+
+
+
+
+------------------------------------------- Project Listings & Search Explained:-------------------------------------------------------------------------
+
+
+4.1 Project Listings & Search Explained:
+Companies can post projects (min value: $5,000)
+Companies (clients) using the platform can create and publish project listings for work they want done.
+ However, the platform only allows projects with a minimum budget of $5,000 to ensure high-value, serious projects.
+
+Agencies can browse/search projects
+Agencies registered on the platform can look through available projects posted by companies. They can search and
+ explore projects they might be interested in bidding for.
+
+Robust filters (tech stack, timeline, region, budget)
+To help agencies find relevant projects quickly, the platform provides powerful filters.
+ Agencies can narrow down projects by technology requirements (e.g., React, Python), project timeline, geographic region, and budget range.
+
+Maximum of 5 applications per project
+Each project can receive applications (proposals) from up to 5 different agencies only.
+ This limits competition and encourages higher-quality proposals from serious agencies.
+
+
+
+
+
+----------------------------- 5.3 Subscription Plans (Agencies) ---------------------------------------------------------------------------------------------------------
+ 5.3 Subscription Plans (Agencies)
+To accommodate different levels of agency engagement and provide scalable value, NoMinnows offers tiered subscription plans for agencies:
+
+Free Plan:
+Agencies on the free plan can submit a limited number of proposals per month,
+ allowing them to explore the platform and bid on selected projects without any cost.
+ This plan is ideal for agencies just starting out or testing the marketplace.
+
+Pro Plan ($99/month):
+The Pro plan removes proposal submission limits, enabling agencies to submit unlimited proposals.
+In addition, Pro subscribers receive a visibility boost,
+increasing their chances of being noticed by companies through improved ranking and exposure in search results.
+
+Elite Plan ($249/month):
+The Elite plan is designed for top-tier agencies seeking maximum exposure and enhanced insights. It includes all Pro features plus:
+
+Featured project listings to highlight their profile and offerings prominently.
+
+Access to advanced analytics and performance reports to track proposal success and client engagement.
+
+Priority support from the platform team to assist with onboarding, troubleshooting, and maximizing platform benefits.
+
+These subscription tiers ensure agencies of all sizes can choose a plan that fits their business needs and growth goals,
+ while providing additional revenue streams for the platform.
+
+
+
+
+------------------------------------Rating System (Proprietary, Performance-Based)---------------------------------------------------------------------------
+
+4.9 Rating System (Proprietary, Performance-Based)
+Objective
+
+Instead of subjective star reviews (like Upwork/Fiverr), NoMinnows introduces a quantitative performance rating system based on verifiable metrics. This ensures fairness, credibility, and protection from bias while reinforcing the platform’s premium positioning.
+
+Key Principles
+
+Data-driven: No public reviews, only calculated performance scores.
+
+Bias-resistant: Clients cannot “punish” agencies with low-star reviews.
+
+Transparent: Agencies know what metrics impact their score.
+
+Incentive-aligned: Agencies are rewarded for consistent, reliable performance.
+
+Metrics & Weighting (Initial Proposal)
+Metric	Description	Source of Truth	Weight
+Timeliness	% of milestones delivered on or before agreed timeline	Project Management system (Escrow flow)	30%
+Delivery Quality	% of milestones accepted without revision requests (proxy for quality)	Milestone acceptance logs	30%
+Adherence to Scope	Ratio of scope-change requests initiated by company vs. agency delays/issues	Change request logs + dispute resolutions	20%
+Re-hire Rate	% of clients that re-engage the same agency for a new project	Proposal + project linkage	20%
+
+📌 Total Score = Weighted Average of all four metrics (0–100).
+
+Calculation Example
+
+Timeliness: 90% (0.9 × 30) = 27
+
+Delivery Quality: 80% (0.8 × 30) = 24
+
+Adherence to Scope: 95% (0.95 × 20) = 19
+
+Rehire Rate: 50% (0.5 × 20) = 10
+
+➡️ Final Score = 27 + 24 + 19 + 10 = 80/100
+
+Score Ranges & Badges
+
+90–100 → ⭐ Platinum Agency (top-tier visibility, featured)
+
+75–89 → 🌟 Gold Agency (priority listing in searches)
+
+60–74 → ✅ Verified Agency (eligible, standard visibility)
+
+Below 60 → ⚠️ At-Risk (reduced visibility, flagged for admin review)
+
+Update Frequency
+
+Scores recalculated after each project completion (escrow OR direct if verified).
+
+Running 12-month weighted average to ensure long-term consistency.
+
+Admin override possible in case of disputes or anomalies.
+
+UI/UX Considerations
+
+Agencies see their numeric score privately (dashboard analytics).
+
+Clients see only badge level (Platinum/Gold/Verified) → keeps focus on trust, not micromanaged scores.
+
+Historical trend line available for agencies → motivates improvement.
+
+Anti-Gaming Measures
+
+Minimum sample size: At least 2 projects completed before a score is visible.
+
+Outlier handling: Extreme delays or disputes weighted carefully.
+
+Multiple small contracts with the same client count once in rehire metric to avoid inflation.
+
+Future Enhancements (Phase 2+)
+
+AI anomaly detection → flag suspicious score manipulation.
+
+Industry benchmarking → compare agency performance vs. peers in same domain.
+
+Predictive trust score → use ML to anticipate delivery risk for new projects.
+
+
+
+
+-----------------------RUN THE PROJECT BACKEND ------------------------------------------------------------------
+docker-compose down
+docker compose up -d --build
+docker-compose -p nominnows build
+docker-compose -p nominnows up -d
+docker logs -f nominnows_backend
+
+
+stop redis 
+sudo systemctl stop redis
+stop postgres
+sudo systemctl stop postgresql

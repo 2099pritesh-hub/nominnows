@@ -1,0 +1,72 @@
+Nominows Key improvement point 
+
+
+1. auth Login  via google, github , faceboo ------------(Later)
+2. Landin page there Registetration button should be inlcude 
+
+-------------------------------------------------Registration && Login------------------------------------------------------------------------------------------------
+3. In Registration Page base on role iclude comapnay name or agency name  also
+4.Registration page iclude confirm password also.
+5. change in design make more attractive 
+6. remove okk after login or registartion redirect home page .
+7. proper validation message from backend if uniq filed alerdy stored like number or email uniq by logic not using database contraints.
+8. Enter key press for login and registartion
+
+
+
+-----------------------------------------POST PROJECT --------------------------------------------------------------------------------
+7. we can new tech stack if not available their include with that button with add new tech stack 
+8.redirect after project posted successfully. with time like 1,2,3 second delay with include that time also.
+9.
+
+
+
+-------------------------------------HOME PAGE --------------------------------------------------------
+10. 5 PROJECT IN PERPAGE WITH NEXT AND PREV BUTTON LINKEDIN lates  .
+11. All project with scroll when we click see all projects.
+12 dots working fine when we click .
+13. 
+
+
+
+------------------------------PROPOSAL------------------------------------------------------------------
+13. After successfully applied for proposals should go inside proposal page redirect. in agency end
+14.  push notification no need to refresh page every time .
+
+
+
+--------------------------------------COMMINCATION ---------------------------------------------------
+15. chat will feel like whatsapp or teams.
+16.  end chat option their.
+17. arrow button back to home page  
+18. message is delaying make it correct 
+
+
+
+------------------------------------KANBAN BOARD------------------------------------------------------------------------------------------
+19. If there is no task that we can delete that column also 
+20 more complete for kanban dashbaord complete calender , forms and more.
+
+------------------------PROJECT---------------------------------
+1. AFTER COMPLETE  for milsstone when any agency get short listed  after when company apply for changes the milstone include comments also there for better under standfing with proper status 
+
+
+---------------------------SUPPORTS PAGE -----------------------------------------------
+1. COMPLETE WITH DEMO DATA 
+
+
+
+--------------------------------------FILTER-------------------------------
+1.Filter is not workin for timeline, Region with clear way.
+
+
+ 
+---------------------------Commision Model ------------------------------------------------------------
+1. if  escrow models that we shuold get 15 % in per payment and 85% will go for agency
+2. complete commision model in proper way.
+
+
+
+----------------------------Payments------------------------------------------
+1. after success go back to home page .
+2.  

@@ -1,0 +1,220 @@
+4.5 Proposal Application & Negotiation Workflow
+This workflow outlines how agencies and companies interact through proposals, negotiation, and hiring within the NoMinnows platform. It ensures a structured and transparent process for high-value B2B project collaborations.
+
+✅ Step-by-Step Process
+1. Proposal Submission (Initial Phase)
+Agencies browse available projects and submit a basic proposal.
+
+Includes: Summary of approach, relevant experience, estimated budget range.
+
+Does not include full milestone breakdown or contract details yet.
+
+The proposal is visible to the Company under that project.
+
+2. Company Review & Shortlisting
+Companies can:
+
+✅ Shortlist an agency (indicates interest, allows further interaction).
+
+💬 Initiate communication:
+
+Via in-platform Hiring Board chat.
+
+Or email/phone, based on agency’s contact preferences.
+
+Shortlisting is optional but often precedes a hiring decision.
+
+3. Initiating Hire
+Once ready to proceed, the Company clicks "Hire" on a shortlisted proposal.
+
+This triggers the Milestone & Cost Submission Phase by the agency.
+
+4. Detailed Proposal Submission (Post-Hire Trigger)
+The Agency is prompted to submit:
+
+📋 Detailed milestone plan (tasks, timelines).
+
+💰 Final cost breakdown (fixed or milestone-based).
+
+⏳ Delivery schedule.
+
+5. Company Review & Negotiation
+The Company reviews the detailed submission.
+
+Company can:
+
+✅ Accept as-is (officially hire the agency).
+
+🔁 Request changes to cost, timelines, or milestones.
+
+6. Agency Response
+If changes are requested:
+
+The Agency can:
+
+Accept proposed changes.
+
+Submit a modified version of the plan.
+
+This negotiation can go through multiple cycles.
+
+7. Final Outcomes
+If both parties agree: ✅ The project is locked and initiated.
+
+If no agreement is reached after multiple iterations:
+
+Either party can cancel the negotiation.
+
+🔓 The project is reopened for other proposals.
+
+❌ The rejected agency cannot reapply to that same project.
+
+🛠️ Platform Rules & Safeguards
+Only one active detailed proposal negotiation per project at a time.
+
+Time limits (e.g., 7 days for response) may be enforced to prevent stagnation.
+
+Communication is logged for transparency and platform trust.
+
+🎯 Benefits
+Keeps initial application barrier low for agencies.
+
+Allows companies flexibility in evaluation before full commitment.
+
+Supports structured, professional negotiation and onboarding.
+
+Avoids clutter by preventing rejected agencies from reapplying.
+
+
+
+📝 4.5 Proposal Application & Negotiation Flow (Post Shortlist)
+🔹 1. Initial Proposal Submission
+Agencies can submit a lightweight proposal with:
+
+A brief overview of their approach.
+
+Optional high-level pricing or estimated timeline.
+
+No milestone-level detail required yet.
+
+This keeps the barrier to entry low and encourages qualified agencies to apply.
+
+🔹 2. Company Reviews & Shortlists
+The company receives multiple proposals.
+
+It can choose to:
+
+Shortlist an agency — this signals serious interest.
+
+Optionally reach out via:
+
+Messaging system (in-platform chat).
+
+External contact methods (email/phone), if the agency permits this in their profile settings.
+
+🔹 3. Detailed Proposal Request
+Once an agency is shortlisted, the company may click "Hire" to move forward.
+
+This triggers a request for:
+
+A detailed proposal from the agency.
+
+A cost & milestone breakdown — including:
+
+Specific deliverables.
+
+Amount per milestone.
+
+Estimated due dates.
+
+🔹 4. Milestone-Based Negotiation Phase
+A collaborative phase begins where both parties fine-tune the scope:
+
+Company Options:
+Review submitted milestones.
+
+Accept as-is if satisfied.
+
+Or propose changes to:
+
+Timeline.
+
+Cost.
+
+Description or expectations.
+
+Agency Options:
+Can accept the company's proposed changes.
+
+Or modify again and resubmit.
+
+This cycle can repeat as long as both parties are actively engaged.
+
+🔹 5. Finalization or Rejection
+If an agreement is reached:
+
+The company clicks “Finalize and Hire”.
+
+A project contract is created, locking in milestones and terms.
+
+The agency is officially hired and the project becomes active.
+
+If no agreement is reached:
+Either party can cancel the negotiation.
+
+The project is reopened to allow hiring another agency.
+
+The rejected agency cannot reapply to this project again.
+
+
+
+
+✅ NoMinnows Payment Strategy — As Per PRD
+🔐 There are two hiring models, and each has a different payment flow:
+1. Escrow Model (15% Commission)
+This is the main payment flow you’re asking about.
+
+🔁 Workflow:
+Company posts a project.
+
+Agency applies → company shortlists/hire.
+
+Agency submits detailed milestones + costs.
+
+Company reviews → accepts/negotiates.
+
+Once finalized, the project status becomes Accepted.
+
+Milestone workflow begins:
+
+Each milestone is submitted by the agency.
+
+The company reviews the milestone and either:
+
+✅ Approves it → "Make Payment" becomes available.
+
+🔁 Requests changes.
+
+❌ Rejects it.
+
+Once approved, company makes payment for that milestone.
+
+Escrow releases payment to agency. Platform keeps 15% commission.
+
+⏱ Timing of Payment:
+Only when a milestone is "Approved".
+
+Company sees a "💳 Make Payment" button.
+
+Payment goes through escrow (platform holds funds temporarily).
+
+Escrow releases after company approval or auto-release after time window.
+
+2. Direct Deal Model (No Escrow)
+For off-platform deals (no commission, no project management, no ratings).
+
+Company and agency exchange contact and work offline.
+
+No payment via platform.
+
+Platform has no liability or tracking.

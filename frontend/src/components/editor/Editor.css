@@ -1,0 +1,219 @@
+/* Base container for the editor */
+.editor-container {
+  border: 1px solid var(--color-border-default, #ddd); /* Use CSS Custom Property for consistency */
+  border-radius: var(--border-radius-md, 4px); /* Use CSS Custom Property for consistency */
+  /*
+   * Consider adding a default font-size to the container,
+   * especially if you're not setting it globally.
+   * Also, explicitly define a line-height for the editor.
+   */
+  font-size: 16px; /* Example default font size */
+  line-height: 1.6; /* Consistent line height for readability */
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    'Open Sans',
+    'Helvetica Neue',
+    sans-serif;
+  margin: 20px 0;
+  box-sizing: border-box; /* Ensure padding/border don't increase total size */
+}
+
+/* Focus state for the editor container (when the editable area is focused) */
+.editor-container.focused {
+  border-color: var(--color-primary, #4d90fe); /* Use CSS Custom Property */
+  box-shadow: 0 0 0 1px var(--color-primary, #4d90fe); /* Use CSS Custom Property */
+}
+
+/* Toolbar styling */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap; /* Allows toolbar items to wrap to the next line on smaller screens */
+  gap: 4px; /* Slightly increased gap for better spacing */
+  padding: 8px; /* Slightly increased padding for better appearance */
+  background: var(--color-background-light, #f5f5f5); /* Use CSS Custom Property */
+  border-bottom: 1px solid var(--color-border-default, #ddd);
+  border-radius: var(--border-radius-md, 4px) var(--border-radius-md, 4px) 0 0; /* Consistent with container */
+  box-sizing: border-box;
+}
+
+/* Toolbar button styling */
+.toolbar button {
+  background: var(--color-background-card, white); /* Use CSS Custom Property */
+  border: 1px solid var(--color-border-default, #ddd);
+  border-radius: var(--border-radius-sm, 3px); /* Use CSS Custom Property */
+  cursor: pointer;
+  min-width: 32px; /* Slightly increased size for better touch targets */
+  height: 32px; /* Slightly increased size for better touch targets */
+  padding: 0 6px; /* Adjusted padding for better visual balance */
+  display: inline-flex; /* Use inline-flex for better alignment in some cases */
+  align-items: center;
+  justify-content: center;
+  font-size: 14px; /* Ensure text/icon in button is readable */
+  color: var(--color-text-default, #333); /* Define text color */
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease; /* Smooth transitions for hover effects */
+}
+
+.toolbar button:hover {
+  background: var(--color-background-hover, #f0f0f0); /* Use CSS Custom Property */
+  border-color: var(--color-border-hover, #ccc); /* Add border change on hover */
+}
+
+.toolbar button:active {
+  background: var(--color-background-active, #e0e0e0); /* Add active state for click feedback */
+  border-color: var(--color-border-active, #bbb);
+}
+
+.toolbar button:disabled {
+  opacity: 0.6; /* Slightly increase opacity for better visibility */
+  cursor: not-allowed;
+  background: var(--color-background-disabled, #f9f9f9); /* Lighter background for disabled */
+  border-color: var(--color-border-disabled, #eee);
+  color: var(--color-text-disabled, #999);
+}
+
+/* For active/toggled state of buttons (e.g., bold, italic) */
+.toolbar button.active {
+  background: var(--color-primary-light, #e6f0ff); /* Lighter primary color for active state */
+  border-color: var(--color-primary, #4d90fe);
+  color: var(--color-primary-dark, #0056b3); /* Darker primary color for active text/icon */
+}
+
+
+/* Separator between toolbar groups */
+.toolbar .separator {
+  width: 1px;
+  background: var(--color-border-default, #ddd);
+  margin: 0 8px; /* Increased margin for better visual separation */
+}
+
+/* Content editable area */
+.editable-area {
+  min-height: 200px;
+  padding: 15px;
+  outline: none; /* Already good */
+  line-height: inherit; /* Inherit line-height from editor-container for consistency */
+  word-wrap: break-word; /* Ensures long words break to prevent horizontal scrolling */
+  color: var(--color-text-default, #333); /* Ensure text color is defined */
+  /* Remove duplicate line-height if set on container, or keep if you want specific override */
+}
+
+/* Ensure focus outline is handled globally or consistently */
+.editable-area:focus {
+  outline: none; /* Good, relies on .editor-container.focused for visual focus */
+}
+
+/* Default paragraph styling within the editor */
+.editable-area p {
+  margin: 0 0 1em 0; /* Good, standard paragraph spacing */
+  /* Consider setting font-size inherit if p tags might have different sizes */
+}
+
+/* List styling */
+.editable-area ul,
+.editable-area ol {
+  margin: 0 0 1em 1.5em; /* Standard indentation */
+  padding: 0; /* Remove default padding */
+  list-style-position: outside; /* Standard list item alignment */
+}
+
+/* Link styling */
+.editable-area a {
+  color: var(--color-link, #0066cc); /* Use CSS Custom Property for links */
+  text-decoration: underline;
+  /* Consider adding a hover state for links */
+  &:hover {
+    color: var(--color-link-hover, #004499);
+    text-decoration: none;
+  }
+}
+
+/* Image styling */
+.editable-area img {
+  max-width: 100%; /* Prevents images from overflowing */
+  height: auto; /* Maintains aspect ratio */
+  display: block; /* Prevents extra space below image */
+  margin: 0 auto 1em; /* Center images and add bottom margin */
+  object-fit: contain; /* Ensures image fits within its bounds without cropping */
+}
+
+/* Add some basic blockquote styling if your editor supports it */
+.editable-area blockquote {
+  border-left: 4px solid var(--color-border-light, #ccc);
+  padding-left: 15px;
+  margin: 0 0 1em 0;
+  color: var(--color-text-light, #555);
+  font-style: italic;
+}
+
+/* Add headings styling (H1-H6) as they are common in rich text */
+.editable-area h1 { font-size: 2em; margin: 0.67em 0; }
+.editable-area h2 { font-size: 1.5em; margin: 0.83em 0; }
+.editable-area h3 { font-size: 1.17em; margin: 1em 0; }
+.editable-area h4 { font-size: 1em; margin: 1.33em 0; }
+.editable-area h5 { font-size: 0.83em; margin: 1.67em 0; }
+.editable-area h6 { font-size: 0.75em; margin: 2.33em 0; }
+
+/* Code block styling */
+.editable-area pre {
+  background: var(--color-background-code, #f8f8f8);
+  border: 1px solid var(--color-border-code, #e8e8e8);
+  padding: 10px;
+  border-radius: var(--border-radius-sm, 3px);
+  overflow-x: auto; /* Allow horizontal scrolling for long code lines */
+  margin: 0 0 1em 0;
+}
+
+.editable-area code {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+  font-size: 0.9em;
+}
+
+/* Inline code */
+.editable-area :not(pre) > code {
+  background: var(--color-background-inline-code, #e6e6e6);
+  padding: 2px 4px;
+  border-radius: var(--border-radius-xs, 2px);
+  white-space: nowrap;
+}
+
+
+/* Define CSS Custom Properties (Variables) at a higher level, e.g., :root or a parent div */
+:root {
+  --color-primary: #4d90fe;
+  --color-primary-light: #e6f0ff;
+  --color-primary-dark: #0056b3;
+
+  --color-border-default: #ddd;
+  --color-border-light: #ccc;
+  --color-border-hover: #ccc;
+  --color-border-active: #bbb;
+  --color-border-disabled: #eee;
+  --color-border-code: #e8e8e8;
+
+  --color-background-light: #f5f5f5;
+  --color-background-card: white;
+  --color-background-hover: #f0f0f0;
+  --color-background-active: #e0e0e0;
+  --color-background-disabled: #f9f9f9;
+  --color-background-code: #f8f8f8;
+  --color-background-inline-code: #e6e6e6;
+
+  --color-text-default: #333;
+  --color-text-light: #555;
+  --color-text-disabled: #999;
+
+  --color-link: #0066cc;
+  --color-link-hover: #004499;
+
+  --border-radius-xs: 2px;
+  --border-radius-sm: 3px;
+  --border-radius-md: 4px;
+}
